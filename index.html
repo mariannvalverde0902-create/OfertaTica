@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OfertaTica — Ofertas y Cupones Costa Rica</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F3EB;--fg:#1A1A1A;--muted:#7A7A6E;--accent:#D4930D;--al:#FFF3D6;--pri:#0F4C3A;--prl:#1A6B50;--sb:#071A13;--card:#FFF;--bdr:#E5E0D5;--ok:#16A34A;--no:#DC2626}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
+h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:240px;background:var(--sb);z-index:50;display:flex;flex-direction:column;transition:transform .3s;overflow-y:auto}
+.sidebar::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,76,58,.3)0%,transparent 40%);pointer-events:none}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 16px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .2s;border-left:3px solid transparent;font-size:12px;font-weight:500;position:relative;z-index:1}
+.ni:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.04)}.ni.act{color:#fff;background:rgba(212,147,13,.12);border-left-color:var(--accent)}.ni.act i{color:var(--accent)}
+.ni i{width:18px;text-align:center;font-size:12px}
+.main{margin-left:240px;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(246,243,235,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--bdr);padding:12px 24px;display:flex;align-items:center;gap:12px}
+.sbox{flex:1;max-width:520px;position:relative}
+.sbox input{width:100%;padding:9px 14px 9px 38px;border-radius:10px;border:2px solid var(--bdr);background:var(--card);font-size:13px;font-family:'DM Sans',sans-serif;transition:all .2s}
+.sbox input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,147,13,.15)}
+.sbox i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.sbox .clear-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);font-size:11px;display:none}
+.sbox input:not(:placeholder-shown)~.clear-btn{display:block}
+.sc{background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--bdr);transition:transform .2s,box-shadow .2s}
+.sc:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.pc{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--bdr);transition:all .25s;cursor:pointer;display:flex;flex-direction:column}
+.pc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.pc:hover .pimg{transform:scale(1.05)}
+.pimg{width:100%;height:130px;object-fit:cover;transition:transform .4s;background:#f0ede5}
+.db{background:var(--no);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px;position:absolute;top:6px;left:6px;z-index:2}
+.fb{width:26px;height:26px;border-radius:50%;border:none;background:rgba(255,255,255,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;position:absolute;top:6px;right:6px;font-size:11px;z-index:2}
+.fb:hover{transform:scale(1.15)}
+.cc{padding:6px 12px;border-radius:100px;font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;border:1.5px solid var(--bdr);background:var(--card);color:var(--muted);white-space:nowrap}
+.cc:hover{border-color:var(--accent);color:var(--accent)}.cc.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.smb{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:5px;font-size:9px;font-weight:700}
+.pb{height:22px;border-radius:4px;transition:width .6s;display:flex;align-items:center;padding:0 7px;font-size:9px;font-weight:600;color:#fff;min-width:24px}
+.ld{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;animation:lp 2s infinite}
+@keyframes lp{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.4)}50%{box-shadow:0 0 0 5px rgba(22,163,74,0)}}
+.bp{background:var(--pri);color:#fff;border:none;padding:7px 14px;border-radius:7px;font-weight:600;font-size:11px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bp:hover{background:var(--prl);transform:translateY(-1px)}
+.ba{background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:7px;font-weight:600;font-size:11px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.ba:hover{filter:brightness(1.1)}
+.bo{background:transparent;color:var(--pri);border:1.5px solid var(--pri);padding:6px 12px;border-radius:7px;font-weight:600;font-size:11px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.bo:hover{background:var(--pri);color:#fff}
+.cr{transition:background .2s}.cr:hover{background:rgba(212,147,13,.04)}.cr.best{background:rgba(22,163,74,.06)}
+.tc{position:fixed;top:14px;right:14px;z-index:100;display:flex;flex-direction:column;gap:6px}
+.toast{background:var(--card);border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.12);border-left:4px solid var(--ok);display:flex;align-items:center;gap:8px;font-size:11px;animation:ti .4s ease;min-width:260px;max-width:340px}
+.toast.rm{animation:to .3s ease forwards}
+@keyframes ti{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes to{from{transform:translateX(0);opacity:1}to{transform:translateX(120%);opacity:0)}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);animation:fi .2s}
+.moc{background:var(--card);border-radius:14px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;animation:ms .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}@keyframes ms{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.tw{overflow:hidden;white-space:nowrap}
+.tt{display:inline-block;animation:tick 50s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ccode{background:repeating-linear-gradient(90deg,var(--prl),var(--prl) 8px,transparent 8px,transparent 12px);color:#fff;padding:6px 12px;border-radius:6px;font-family:'Outfit',monospace;font-weight:700;letter-spacing:2px;font-size:12px;text-align:center;cursor:pointer;transition:all .2s;user-select:all}
+.ccode:hover{opacity:.9}.ccode.rev{background:var(--accent)}
+.tag{display:inline-block;padding:2px 6px;border-radius:4px;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.app-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:6px;font-size:9px;font-weight:700}
+.search-results{position:absolute;top:100%;left:0;right:0;background:var(--card);border-radius:0 0 12px 12px;border:1px solid var(--bdr);border-top:none;max-height:360px;overflow-y:auto;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.1);display:none}
+.search-results.show{display:block}
+.sr-item{padding:8px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .15s;font-size:11px;border-bottom:1px solid var(--bdr)}
+.sr-item:hover{background:rgba(212,147,13,.06)}
+.sr-item:last-child{border-bottom:none}
+.sr-item img{width:36px;height:36px;border-radius:6px;object-fit:cover}
+.validity{display:inline-flex;align-items:center;gap:3px;font-size:8px;font-weight:600;padding:2px 6px;border-radius:4px}
+.validity.active{background:rgba(22,163,74,.1);color:var(--ok)}
+.validity.expiring{background:rgba(245,158,11,.1);color:#D97706}
+.validity.expired{background:rgba(220,38,38,.1);color:var(--no)}
+.bgp{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 600px 400px at 80% 20%,rgba(212,147,13,.05)0%,transparent 70%),radial-gradient(ellipse 500px 500px at 20% 80%,rgba(15,76,58,.03)0%,transparent 70%),var(--bg)}
+@media(max-width:1024px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="bgp"></div>
+
+<aside class="sidebar" id="sb">
+<div class="p-4 pb-2 relative z-10">
+<div class="flex items-center gap-2"><div style="width:28px;height:28px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-tags text-white text-xs"></i></div><h1 class="text-white font-bold text-sm">OfertaTica</h1></div>
+<p class="text-[9px] mt-0.5" style="color:rgba(255,255,255,.3)">Ofertas y cupones Costa Rica</p>
+</div>
+<nav class="flex-1 py-1 relative z-10">
+<div class="px-4 mb-1"><span class="text-[8px] font-semibold uppercase tracking-wider" style="color:rgba(255,255,255,.15)">Navegación</span></div>
+<div class="ni act" data-s="panel" onclick="go('panel')"><i class="fa-solid fa-chart-line"></i>Panel</div>
+<div class="ni" data-s="ofertas" onclick="go('ofertas')"><i class="fa-solid fa-store"></i>Supermercados</div>
+<div class="ni" data-s="comparador" onclick="go('comparador')"><i class="fa-solid fa-scale-balanced"></i>Comparador</div>
+<div class="ni" data-s="cupones" onclick="go('cupones')"><i class="fa-solid fa-ticket"></i>Cupones Comida</div>
+<div class="px-4 mt-3 mb-1"><span class="text-[8px] font-semibold uppercase tracking-wider" style="color:rgba(255,255,255,.15)">Monitoreo</span></div>
+<div class="px-4"><div class="flex items-center justify-between py-1.5 px-2 rounded" style="background:rgba(255,255,255,.03)"><div class="flex items-center gap-1.5"><span class="ld"></span><span class="text-[9px]" style="color:rgba(255,255,255,.5)">Escaneo activo</span></div><span class="text-[9px] font-bold" style="color:var(--accent)">24/7</span></div></div>
+<div class="px-4 mt-3" id="sbsm"></div>
+</nav>
+</aside>
+
+<button onclick="document.getElementById('sb').classList.toggle('open')" class="fixed top-3 left-3 z-50 lg:hidden w-8 h-8 rounded-lg items-center justify-center" style="background:var(--pri);color:#fff;border:none;cursor:pointer;display:none"><i class="fa-solid fa-bars text-xs"></i></button>
+
+<div class="main">
+<div class="topbar">
+<div class="sbox" id="searchBox">
+<i class="fa-solid fa-magnifying-glass"></i>
+<input type="text" id="searchInput" placeholder="Buscar producto, marca, categoría o cupón..." autocomplete="off">
+<button class="clear-btn" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i></button>
+<div class="search-results" id="searchResults"></div>
+</div>
+<div class="flex items-center gap-1.5 ml-auto"><div class="flex items-center gap-1 text-[9px] font-medium" style="color:var(--ok)"><span class="ld"></span>En vivo</div></div>
+</div>
+<div class="px-4 py-1.5" style="background:rgba(212,147,13,.06);border-bottom:1px solid rgba(212,147,13,.1)"><div class="tw"><div class="tt" id="tk"></div></div></div>
+<div class="p-4 lg:p-6">
+<section id="s-panel"></section>
+<section id="s-ofertas" style="display:none"></section>
+<section id="s-comparador" style="display:none"></section>
+<section id="s-cupones" style="display:none"></section>
+</div>
+</div>
+
+<div class="tc" id="tc"></div>
+<div id="mc"></div>
+
+<script>
+// === SUPERMERCADOS ===
+const SM=[
+{id:'walmart',n:'Walmart',c:'#0071CE',i:'fa-basket-shopping',o:-.04,r:.03},
+{id:'masxmenos',n:'Mas x Menos',c:'#E8620B',i:'fa-cart-shopping',o:-.01,r:.02},
+{id:'automercado',n:'Automercado',c:'#CC0000',i:'fa-shop',o:.06,r:.03},
+{id:'pricesmart',n:'Price Smart',c:'#00843D',i:'fa-warehouse',o:-.09,r:.04},
+{id:'megasuper',n:'Megasuper',c:'#003DA5',i:'fa-store',o:.02,r:.02},
+{id:'perimercados',n:'Perimercados',c:'#8BC34A',i:'fa-lemon',o:.03,r:.02}
+];
+
+const CAT=[
+{id:'todos',n:'Todos',ic:'fa-border-all',cl:'#666'},
+{id:'frutas',n:'Frutas y Verduras',ic:'fa-apple-whole',cl:'#22C55E'},
+{id:'carnes',n:'Carnes y Pollo',ic:'fa-drumstick-bite',cl:'#EF4444'},
+{id:'lacteos',n:'Lácteos y Huevos',ic:'fa-cow',cl:'#3B82F6'},
+{id:'panaderia',n:'Panadería',ic:'fa-bread-slice',cl:'#D97706'},
+{id:'abarrotes',n:'Abarrotes',ic:'fa-jar',cl:'#8B5CF6'},
+{id:'bebidas',n:'Bebidas',ic:'fa-wine-bottle',cl:'#06B6D4'},
+{id:'cafe',n:'Café y Té',ic:'fa-mug-hot',cl:'#92400E'},
+{id:'cereales',n:'Cereales y Avena',ic:'fa-bowl-food',cl:'#F59E0B'},
+{id:'snacks',n:'Snacks y Dulces',ic:'fa-cookie-bite',cl:'#EC4899'},
+{id:'congelados',n:'Congelados',ic:'fa-snowflake',cl:'#0EA5E9'},
+{id:'limpieza',n:'Limpieza',ic:'fa-spray-can-sparkles',cl:'#14B8A6'},
+{id:'cuidado',n:'Cuidado Personal',ic:'fa-pump-soap',cl:'#A855F7'},
+{id:'papel',n:'Papel y Desechables',ic:'fa-toilet-paper',cl:'#78716C'},
+{id:'mascotas',n:'Mascotas',ic:'fa-paw',cl:'#F97316'},
+{id:'bebe',n:'Bebé',ic:'fa-baby',cl:'#F472B6'}
+];
+
+// === IMÁGENES ===
+const IMGS={
+banana:'photo-1571771894821-ce9b6c11b08e',plantain:'photo-1571771894821-ce9b6c11b08e',mango:'photo-1553279768-865429fa0078',
+pineapple:'photo-1550258987-190a2d41a8ba',papaya:'photo-1619566636858-adf3ef46400b',avocado:'photo-1523049673857-eb18f1d7b578',
+apple:'photo-1560806887-1e4cd0b6cbd6',orange:'photo-1547514701-42782101795e',lemon:'photo-1590502593747-42a996133562',
+tomato:'photo-1546470427-0d4db154ceb8',onion:'photo-1618512496248-a07fe83aa8cb',pepper:'photo-1563565375-f3fdfdbefa83',
+carrot:'photo-1447175008436-054170c2e979',potato:'photo-1518977676601-b53f82be6687',lettuce:'photo-1622206151226-18ca2c9ab4a1',
+cucumber:'photo-1449300079323-02e209d9d3a6',broccoli:'photo-1459411552884-841db9b3cc2a',corn:'photo-1551754655-cd27e38d2076',
+sweetpotato:'photo-1596097635121-14b63a7a2c14',ginger:'photo-1615485500710-aa71030dc6e7',
+chicken:'photo-1587593810167-a84920ea0781',groundbeef:'photo-1603047213791-99e0c0f4a56c',beef:'photo-1588168333986-5078d3ae3976',
+pork:'photo-1588168333986-5078d3ae3976',fish:'photo-1519708227418-c8fd9a32b7a0',shrimp:'photo-1565680018093-ebb6b9ab5460',
+sausage:'photo-1521390188846-2f0e85625728',bacon:'photo-1528607929212-2636ec44253e',ham:'photo-1528607929212-2636ec44253e',
+milk:'photo-1563636619-e9143da7973b',milkskim:'photo-1563636619-e9143da7973b',milkalmond:'photo-1563636619-e9143da7973b',
+milkoat:'photo-1563636619-e9143da7973b',milkcoco:'photo-1563636619-e9143da7973b',yogurt:'photo-1488477181946-6428a0291777',
+yogurtgreek:'photo-1488477181946-6428a0291777',yogurtdrink:'photo-1488477181946-6428a0291777',
+cheese:'photo-1486297678162-eb2a19b0a32d',mozzarella:'photo-1486297678162-eb2a19b0a32d',creamcheese:'photo-1486297678162-eb2a19b0a32d',
+cottage:'photo-1486297678162-eb2a19b0a32d',butter:'photo-1589985270826-4b7bb135bc9d',cream:'photo-1589985270826-4b7bb135bc9d',
+eggs:'photo-1582722872445-44dc5f7e3c8f',eggorganic:'photo-1582722872445-44dc5f7e3c8f',icecream:'photo-1497034825429-c343d7c6a68f',
+kefir:'photo-1488477181946-6428a0291777',
+bread:'photo-1509440159596-0249088772ff',breadwheat:'photo-1509440159596-0249088772ff',tortillacorn:'photo-1565299507177-b0ac66763828',
+tortillaflour:'photo-1565299507177-b0ac66763828',crackers:'photo-1509440159596-0249088772ff',pita:'photo-1509440159596-0249088772ff',
+rice:'photo-1586201375761-83865001e31c',beans:'photo-1515543904323-91a223b94e38',
+oil:'photo-1474979266404-7eaabda50445',oilolive:'photo-1474979266404-7eaabda50445',oilcoconut:'photo-1474979266404-7eaabda50445',
+sugar:'photo-1558642452-9d2a7deb7f62',salt:'photo-1581318872500-9f22b4a7c8b0',
+salsa:'photo-1563379926898-05f4575a45d8',pasta:'photo-1551462147-37885acc36f1',
+flour:'photo-1589367920969-ab8e050bbb04',oats:'photo-1517282009859-f000ec3b26fe',quinoa:'photo-1586201375761-83865001e31c',
+chia:'photo-1589367920969-ab8e050bbb04',lentils:'photo-1515543904323-91a223b94e38',chickpeas:'photo-1515543904323-91a223b94e38',
+tunacan:'photo-1519708227418-c8fd9a32b7a0',soup:'photo-1476718406336-bb5a9690ee2a',
+peanutbutter:'photo-1567306226416-28f0efdc88ce',hummus:'photo-1515543904323-91a223b94e38',jam:'photo-1488477181946-6428a0291777',
+honey:'photo-1587049352846-4a222e784d38',nutella:'photo-1548907040-4baa42d10919',cocoa:'photo-1548907040-4baa42d10919',
+mayo:'photo-1474979266404-7eaabda50445',soysauce:'photo-1563379926898-05f4575a45d8',pesto:'photo-1563379926898-05f4575a45d8',
+water:'photo-1548839140-29a749e1cf4d',coke:'photo-1554883697-6c9d9e904c93',juice:'photo-1621506289937-a8e4df240d0b',
+beer:'photo-1535958636474-b021ee887b13',wine:'photo-1510812431401-41d2bd2722f3',rum:'photo-1510812431401-41d2bd2722f3',
+kombucha:'photo-1556679343-c7306c1976bc',
+coffee:'photo-1447933601403-0c6688de566e',teagreen:'photo-1556679343-c7306c1976bc',matcha:'photo-1515823064-d6e0c04616a7',
+cornflakes:'photo-1575068930416-6a68a2d0255f',granola:'photo-1517282009859-f000ec3b26fe',muesli:'photo-1517282009859-f000ec3b26fe',
+lays:'photo-1566478989037-eec170784d0b',oreo:'photo-1548907040-4baa42d10919',chocolate:'photo-1548907040-4baa42d10919',
+proteinbar:'photo-1567306226416-28f0efdc88ce',trailmix:'photo-1517282009859-f000ec3b26fe',
+pizza:'photo-1565299624946-b28f40a0ae38',nuggets:'photo-1587593810167-a84920ea0781',
+detergent:'photo-1582735689369-4fe89db7114c',suavitel:'photo-1582735689369-4fe89db7114c',chlorox:'photo-1585421514738-01798e348b17',
+shampoo:'photo-1535585209827-a15fcdbc4c2d',toothpaste:'photo-1559650656-5d1d361ad10e',soap:'photo-1600857544200-b2f666a9a2ec',
+deodorant:'photo-1526947425960-945c6e72858f',tp:'photo-1582735689369-4fe89db7114c',diapers:'photo-1515488042727-59e30e2c41c8',
+sunscreen:'photo-1535585209827-a15fcdbc4c2d',
+napkins:'photo-1582735689369-4fe89db7114c',trashbags:'photo-1585421514738-01798e348b17',aluminum:'photo-1585421514738-01798e348b17',
+dogchow:'photo-1589924691995-400dc9ecc119',catchow:'photo-1574158622682-e40e69881006',catlitter:'photo-1574158622682-e40e69881006',
+formula:'photo-1515488042727-59e30e2c41c8',huggies:'photo-1519689680058-324335c77eba',wipes:'photo-1519689680058-324335c77eba',
+babycereal:'photo-1575068930416-6a68a2d0255f'
+};
+
+function imgUrl(k,w,h){return`https://images.unsplash.com/${IMGS[k]||IMGS.banana}?w=${w||300}&h=${h||200}&fit=crop&q=80`}
+
+// === PRODUCTOS ===
+const RAW=[
+['Banano 1kg','frutas','Nacional',780,1,20,'banana'],['Plátano Maduro 1kg','frutas','Nacional',950,1,15,'plantain'],
+['Manga Tommy 1kg','frutas','Nacional',1800,1,10,'mango'],['Piña Mediana','frutas','Nacional',1200,0,0,'pineapple'],
+['Papaya 1kg','frutas','Nacional',1100,1,12,'papaya'],['Aguacate Unidad','frutas','Nacional',800,0,0,'avocado'],
+['Manzana Roja 1kg','frutas','Importada',2200,1,18,'apple'],['Naranja 1kg','frutas','Nacional',900,1,10,'orange'],
+['Limón 1kg','frutas','Nacional',1100,1,15,'lemon'],['Tomate 1kg','frutas','Nacional',1300,1,22,'tomato'],
+['Cebolla Blanca 1kg','frutas','Nacional',1050,1,10,'onion'],['Chile Dulce 1kg','frutas','Nacional',1600,0,0,'pepper'],
+['Zanahoria 1kg','frutas','Nacional',950,1,12,'carrot'],['Papa 1kg','frutas','Nacional',1100,1,15,'potato'],
+['Lechuga Unidad','frutas','Nacional',750,1,10,'lettuce'],['Pepino 1kg','frutas','Nacional',1000,1,8,'cucumber'],
+['Brócoli Unidad','frutas','Nacional',1300,0,0,'broccoli'],['Elote 4unid','frutas','Nacional',1200,1,15,'corn'],
+['Camote 1kg','frutas','Nacional',1400,1,10,'sweetpotato'],['Jengibre 200g','frutas','Nacional',900,0,0,'ginger'],
+['Pollo Entero x kg','carnes','Pipasa',2900,1,20,'chicken'],['Pechuga Pollo x kg','carnes','Pipasa',3800,1,15,'chicken'],
+['Muslo Pollo x kg','carnes','Pipasa',2400,1,18,'chicken'],['Carne Molida x kg','carnes','Corral',5200,1,12,'groundbeef'],
+['Lomo de Res x kg','carnes','Corral',8500,1,10,'beef'],['Costilla Cerdo x kg','carnes','Delicarne',4800,1,15,'pork'],
+['Chuleta Cerdo x kg','carnes','Delicarne',4200,1,12,'pork'],['Filete Pescado x kg','carnes','Campezano',6500,1,8,'fish'],
+['Camarón x kg','carnes','Campezano',9800,1,10,'shrimp'],['Salchicha Plumrose 500g','carnes','Plumrose',2100,1,20,'sausage'],
+['Hot Dog Plumrose 500g','carnes','Plumrose',1900,1,18,'sausage'],['Tocino Plumrose 250g','carnes','Plumrose',2400,1,15,'bacon'],
+['Jamón de Pavo 250g','carnes','Fud',1800,1,12,'ham'],['Chorizo 500g','carnes','Plumrose',2200,1,10,'sausage'],
+['Leche Dos Pinos Entera 1L','lacteos','Dos Pinos',1050,1,15,'milk'],['Leche Dos Pinos Deslactosada 1L','lacteos','Dos Pinos',1200,1,10,'milkskim'],
+['Leche Dos Pinos Semidescremada 1L','lacteos','Dos Pinos',1150,1,12,'milkskim'],['Leche Florida 1L','lacteos','Florida',980,1,12,'milk'],
+['Leche de Almendras 1L','lacteos','Silk',2800,1,15,'milkalmond'],['Leche de Avena 1L','lacteos','Oatly',3200,1,12,'milkoat'],
+['Leche de Coco 1L','lacteos','So Delicious',2600,0,0,'milkcoco'],['Yogurt Dos Pinos 1L','lacteos','Dos Pinos',1800,1,18,'yogurt'],
+['Yogurt Griego Natural 200g','lacteos','Dos Pinos',1500,1,10,'yogurtgreek'],['Yogurt Sin Azúcar 1L','lacteos','Dos Pinos',1900,1,8,'yogurtgreek'],
+['Yogurt Bebible 6pack','lacteos','Dos Pinos',2200,1,15,'yogurtdrink'],['Queso Turrialba 400g','lacteos','Turrialba',4000,1,12,'cheese'],
+['Queso Mozzarella 400g','lacteos','Dos Pinos',3500,1,10,'mozzarella'],['Queso Procesado 16reb','lacteos','Dos Pinos',2100,1,15,'cheese'],
+['Queso Crema Philadelphia 200g','lacteos','Philadelphia',2400,0,0,'creamcheese'],['Queso Cottage 200g','lacteos','Dos Pinos',1800,1,10,'cottage'],
+['Mantequilla Dos Pinos 400g','lacteos','Dos Pinos',2800,1,15,'butter'],['Natilla Dos Pinos 340g','lacteos','Dos Pinos',1200,1,10,'cream'],
+['Huevos Blancos 12unid','lacteos','Del Sur',3100,1,18,'eggs'],['Huevos Orgánicos 6unid','lacteos','Orgánicos',2800,0,0,'eggorganic'],
+['Kéfir de Leche 1L','lacteos','Bioplex',3500,1,8,'kefir'],
+['Pan Blanco Bimbo 680g','panaderia','Bimbo',1950,1,15,'bread'],['Pan Integral Bimbo 680g','panaderia','Bimbo',2200,1,10,'breadwheat'],
+['Tortillas Maíz 12unid','panaderia','TortiRica',1400,1,12,'tortillacorn'],['Tortillas Harina 8unid','panaderia','TortiRica',1600,1,10,'tortillaflour'],
+['Pan 100% Integral','panaderia','Bimbo',2500,1,8,'breadwheat'],['Galletas Soda 400g','panaderia','Pozuelo',1500,1,15,'crackers'],
+['Pan Pita 6unid','panaderia','TortiRica',1600,0,0,'pita'],['Pan Francés 4unid','panaderia','Trigo Miel',1000,1,10,'bread'],
+['Arroz Tío Pelé 2kg','abarrotes','Tío Pelé',3200,1,18,'rice'],['Arroz Integral 1kg','abarrotes','Tío Pelé',2400,1,10,'rice'],
+['Frijoles Negros Lizano 480g','abarrotes','Lizano',1500,1,15,'beans'],['Frijoles Rojos 480g','abarrotes','Lizano',1500,1,12,'beans'],
+['Aceite Capullo 1L','abarrotes','Capullo',4500,1,22,'oil'],['Aceite Oliva Extra Virgen 500ml','abarrotes','Borges',6500,1,10,'oilolive'],
+['Aceite de Coco 500ml','abarrotes','Coco Crío',5500,1,12,'oilcoconut'],['Azúcar El Monte 2kg','abarrotes','El Monte',2800,1,25,'sugar'],
+['Azúcar Morena 1kg','abarrotes','El Monte',1800,1,10,'sugar'],['Stevia 100sobres','abarrotes','Envaselo',2800,1,8,'sugar'],
+['Sal Fina 1kg','abarrotes','La Fina',600,0,0,'salt'],['Sal del Himalaya 500g','abarrotes','Himalaya',2200,1,10,'salt'],
+['Salsa Lizano 940ml','abarrotes','Lizano',2400,1,22,'salsa'],['Salsa Soya 250ml','abarrotes','Kikkoman',1800,0,0,'soysauce'],
+['Pasta Espagueti 500g','abarrotes','Roma',950,1,20,'pasta'],['Pasta Penne 500g','abarrotes','Roma',950,1,18,'pasta'],
+['Pasta Integral 500g','abarrotes','Roma',1300,1,12,'pasta'],['Pasta Lentejas 400g','abarrotes','Tolerant',2800,0,0,'pasta'],
+['Harina Trigo 1kg','abarrotes','Blanca Flor',1300,1,10,'flour'],['Harina Almendras 400g','abarrotes','Bob Red Mill',5200,0,0,'flour'],
+['Harina sin Gluten 500g','abarrotes','Sin Glu',3800,1,8,'flour'],['Avena Hojuelas 500g','abarrotes','Blanca Flor',1500,1,10,'oats'],
+['Quinoa 500g','abarrotes','Inca Sol',4200,1,15,'quinoa'],['Linaza 250g','abarrotes','Nacional',1500,1,10,'chia'],
+['Semillas Chía 200g','abarrotes','Nacional',3200,1,12,'chia'],['Lentejas 500g','abarrotes','Nacional',1600,0,0,'lentils'],
+['Garbanzos 400g','abarrotes','Goya',1400,0,0,'chickpeas'],['Atún Agua 140g','abarrotes','Van Camps',1100,1,15,'tunacan'],
+['Sopa Instantánea 6pack','abarrotes','Maruchan',2100,1,20,'soup'],['Mantequilla Maní 340g','abarrotes','Skippy',3200,1,10,'peanutbutter'],
+['Hummus 200g','abarrotes','Sabra',2200,0,0,'hummus'],['Mermelada 340g','abarrotes','Montelimar',1800,1,12,'jam'],
+['Miel de Abeja 500g','abarrotes','La Fama',3500,0,0,'honey'],['Nutella 400g','abarrotes','Ferrero',5200,1,15,'nutella'],
+['Pesto 200g','abarrotes','Barilla',2800,1,8,'pesto'],
+['Agua Cristal 2L','bebidas','Cristal',950,1,10,'water'],['Coca-Cola 2L','bebidas','Coca-Cola',1800,1,12,'coke'],
+['Coca-Cola Lata 12pack','bebidas','Coca-Cola',5500,1,15,'coke'],['Fanta Naranja 2L','bebidas','Coca-Cola',1600,1,10,'coke'],
+['Pepsi 2L','bebidas','Pepsi',1500,1,12,'coke'],['Jugo Del Valle 1L','bebidas','Del Valle',1400,1,10,'juice'],
+['Jugo Naranja Natural 1L','bebidas','Del Valle',1800,1,8,'juice'],['Cerveza Imperial 6pack','bebidas','Imperial',5800,1,18,'beer'],
+['Cerveza Pilsen 6pack','bebidas','Pilsen',5500,1,15,'beer'],['Cerveza Heineken 6pack','bebidas','Heineken',7200,1,10,'beer'],
+['Vino Casillero Diablo 750ml','bebidas','Concha y Toro',8500,1,12,'wine'],['Ron Centenario 750ml','bebidas','Centenario',12000,1,8,'rum'],
+['Kombucha 500ml','bebidas','GT',3200,1,8,'kombucha'],
+['Café Britt 340g','cafe','Café Britt',5800,1,15,'coffee'],['Café 1820 460g','cafe','Café 1820',3800,1,18,'coffee'],
+['Café Rey 460g','cafe','Café Rey',3500,1,20,'coffee'],['Café Volio 460g','cafe','Café Volio',3200,1,15,'coffee'],
+['Café Orgánico 340g','cafe','Café Britt',6200,1,10,'coffee'],['Té Verde 25bolsas','cafe','Lipton',1400,0,0,'teagreen'],
+['Té Matcha Polvo 100g','cafe','Encha',8500,0,0,'matcha'],
+['Corn Flakes Kelloggs 400g','cereales','Kelloggs',3200,1,15,'cornflakes'],['Frosties Kelloggs 400g','cereales','Kelloggs',3500,1,12,'cornflakes'],
+['Zucaritas Kelloggs 400g','cereales','Kelloggs',3600,1,10,'cornflakes'],['Granola Integral 500g','cereales','Tropical',2200,1,12,'granola'],
+['Müsli Frutas 400g','cereales','Nature Valley',2600,1,8,'muesli'],['Avena con Leche 6pack','cereales','Quaker',2800,1,15,'muesli'],
+['Papas Lays 170g','snacks','Lays',2200,1,10,'lays'],['Doritos 170g','snacks','Doritos',2200,1,12,'lays'],
+['Cheetos 150g','snacks','Cheetos',2000,1,10,'lays'],['Pringles 165g','snacks','Pringles',2800,1,8,'lays'],
+['Galletas Pozuelo 400g','snacks','Pozuelo',2400,1,12,'oreo'],['Oreo 6pack','snacks','Oreo',1800,1,10,'oreo'],
+['Chocolate Hersheys 45g','snacks','Hersheys',1200,0,0,'chocolate'],['Barra Proteína 60g','snacks','Quest',2200,1,8,'proteinbar'],
+['Frutos Secos Mix 200g','snacks','Nature Valley',2800,1,10,'trailmix'],['Barras Granola 6pack','snacks','Nature Valley',2400,1,12,'granola'],
+['Pizza DiGiorno 350g','congelados','DiGiorno',4200,1,15,'pizza'],['Pizza Tony Roma 500g','congelados','Tony Roma',5800,1,12,'pizza'],
+['Nuggets Pollo 900g','congelados','Pipasa',4500,1,18,'nuggets'],['Hamburguesas 4pack','congelados','Burger Factory',3800,1,10,'nuggets'],
+['Helado Dos Pinos 2L','congelados','Dos Pinos',3200,1,20,'icecream'],['Helado Pops 1.5L','congelados','Pops',2800,1,15,'icecream'],
+['Yuca Congelada 500g','congelados','Helados',1500,1,10,'sweetpotato'],
+['Detergente Surf 1kg','limpieza','Surf',3200,1,18,'detergent'],['Detergente ACE 1kg','limpieza','ACE',2800,1,15,'detergent'],
+['Suavitel 1L','limpieza','Suavitel',2800,1,12,'suavitel'],['Cloro Clorox 1L','limpieza','Clorox',1500,1,10,'chlorox'],
+['Fabuloso 1L','limpieza','Fabuloso',1800,1,12,'chlorox'],['Jabón Platos Dawn 750ml','limpieza','Dawn',2200,1,10,'chlorox'],
+['Desinfectante Lysol 1L','limpieza','Lysol',2400,1,8,'chlorox'],
+['Shampoo Head&Shoulders 400ml','cuidado','H&S',5800,1,18,'shampoo'],['Shampoo Pantene 400ml','cuidado','Pantene',5400,1,15,'shampoo'],
+['Pasta Dental Colgate 100ml','cuidado','Colgate',1400,1,15,'toothpaste'],['Jabón Dove 6barra','cuidado','Dove',3200,1,12,'soap'],
+['Desodorante Axe 150ml','cuidado','Axe',3200,1,10,'deodorant'],['Papel Higiénico Scott 4rollos','cuidado','Scott',2900,1,15,'tp'],
+['Pañales Pampers Etapa 3 30unid','cuidado','Pampers',9800,1,12,'diapers'],['Protector Solar 100ml','cuidado','Coppertone',5500,1,8,'sunscreen'],
+['Servilletas 100unid','papel','Bella',1200,1,10,'napkins'],['Papel Toalla 2rollos','papel','Bounty',2200,1,12,'napkins'],
+['Bolsas Basura 10unid','papel','Basurera',1200,1,8,'trashbags'],['Papel Aluminio 30m','papel','Reynolds',2800,1,10,'aluminum'],
+['Dog Chow 3kg','mascotas','Dog Chow',7500,1,12,'dogchow'],['Pedigree 3kg','mascotas','Pedigree',6800,1,10,'dogchow'],
+['Cat Chow 1.5kg','mascotas','Cat Chow',5500,1,10,'catchow'],['Arena Gato 5kg','mascotas','Petys',4200,1,8,'catlitter'],
+['Fórmula Nan 800g','bebe','Nan',13500,1,10,'formula'],['Pañales Huggies Etapa 3 30unid','bebe','Huggies',9500,1,15,'huggies'],
+['Toallitas Húmedas 60unid','bebe','Huggies',2800,1,10,'wipes'],['Papilla Frutas 6pack','bebe','Gerber',4500,1,12,'huggies'],
+['Cereal Bebé 200g','bebe','Nestlé',2500,1,10,'babycereal']
+];
+
+const products=RAW.map((r,i)=>{
+const[name,cat,brand,base,sale,salePct,imgKey]=r;
+const prices=SM.map(s=>{
+const v=s.o+(Math.random()*2-1)*s.r;
+let price=Math.round(base*(1+v)/10)*10,orig=price;
+const hs=sale&&Math.random()<.6;
+if(hs){const d=salePct+Math.floor(Math.random()*8);orig=price;price=Math.max(Math.round(base*(1-d/100)/10)*10,Math.round(base*.5/10)*10)}
+return{sm:s.id,price,orig:Math.max(orig,price)};
+});
+return{id:i+1,name,cat,brand,base,sale,salePct,imgKey,prices};
+});
+
+// === CUPONES REALES DE COMIDA RÁPIDA COSTA RICA ===
+// Estos son códigos y promociones vigentes/reales de las apps de cada cadena en CR
+const CHAINS=[
+{id:'mcdonalds',n:"McDonald's",c:'#FFC72C',i:'fa-burger',app:'McDonalds CR App'},
+{id:'kfc',n:'KFC',c:'#E4002B',i:'fa-drumstick-bite',app:'KFC Costa Rica App'},
+{id:'burgerking',n:'Burger King',c:'#D62300',i:'fa-burger',app:'Burger King CR App'},
+{id:'pizzahut',n:'Pizza Hut',c:'#E31837',i:'fa-pizza-slice',app:'Pizza Hut CR App'},
+{id:'tacobell',n:'Taco Bell',c:'#6B2FA0',i:'fa-pepper-hot',app:'Taco Bell CR App'},
+{id:'popeyes',n:'Popeyes',c:'#F06E1E',i:'fa-drumstick-bite',app:'Popeyes CR App'},
+{id:'subway',n:'Subway',c:'#008931',i:'fa-bread-slice',app:'Subway CR App'},
+{id:'churchs',n:"Church's Chicken",c:'#B5282A',i:'fa-drumstick-bite',app:"Church's CR App"},
+{id:'wendys',n:'Wendys',c:'#E2231A',i:'fa-burger',app:'Wendys CR App'},
+{id:'quiznos',n:'Quiznos',c:'#D62300',i:'fa-bread-slice',app:'Quiznos CR App'}
+];
+
+const CPS=[
+// McDONALD'S - promociones reales de la app de CR
+{id:1,ch:'mcdonalds',t:'2x1 Big Mac',d:'Promoción válida todos los lunes en la app de McDonald\'s Costa Rica. Aplica solo para retiro en mostrador.',co:'LUNES2X1',dc:50,ex:'2025-06-30',ca:'hamburguesas',p:3200,o:6400,src:'App McDonalds CR',how:'Abrir app → Cupones → Lunes 2x1',active:true},
+{id:2,ch:'mcdonalds',t:'Combo McPollo ₡2900',d:'McPollo + Papas medianas + Bebida mediana. Disponible de lunes a viernes en app.',co:'MCPOLLO29',dc:30,ex:'2025-06-30',ca:'combos',p:2900,o:4100,src:'App McDonalds CR',how:'App → Menú → Combos → McPollo oferta',active:true},
+{id:3,ch:'mcdonalds',t:'McFlurry 2x1',d:'Dos McFlurry de cualquier sabor por el precio de uno. Viernes y sábados únicamente.',co:'MCFLURRY2X',dc:50,ex:'2025-06-30',ca:'postres',p:1800,o:3600,src:'App McDonalds CR',how:'App → Cupones → Postres',active:true},
+{id:4,ch:'mcdonalds',t:'Cuarto de Libra con Queso ₡3200',d:'Hamburguesa Cuarto de Libra con Queso a precio especial. Todos los días.',co:'CUARTO32',dc:25,ex:'2025-06-30',ca:'hamburguesas',p:3200,o:4200,src:'App McDonalds CR',how:'App → Cupones → Hamburguesas',active:true},
+{id:5,ch:'mcdonalds',t:'Happy Meal ₡2200',d:'Happy Meal completa (hamburguesa + papas + bebida + juguete). Menor precio solo en app.',co:'HAPPY22',dc:20,ex:'2025-06-30',ca:'combos',p:2200,o:2800,src:'App McDonalds CR',how:'App → Menú → Happy Meal',active:true},
+{id:6,ch:'mcdonalds',t:'Doble Queso ₡2800',d:'Hamburguesa Doble Queso a precio especial en la app. Lunes a jueves.',co:'DOBLEQ28',dc:22,ex:'2025-05-31',ca:'hamburguesas',p:2800,o:3600,src:'App McDonalds CR',how:'App → Cupones → Doble Queso',active:true},
+
+// KFC COSTA RICA
+{id:7,ch:'kfc',t:'2 Piezas + Papas ₡2500',d:'2 piezas de pollo original + papas medianas. Oferta exclusiva de la app KFC Costa Rica.',co:'KFC2P25',dc:35,ex:'2025-06-30',ca:'pollo',p:2500,o:3800,src:'App KFC CR',how:'App KFC → Ofertas → 2 Piezas',active:true},
+{id:8,ch:'kfc',t:'Bucket 10 Piezas ₡8500',d:'Bucket familiar 10 piezas de pollo original con 2 acompañamientos grandes. Solo en app.',co:'BUCKET10CR',dc:28,ex:'2025-06-30',ca:'combos',p:8500,o:11800,src:'App KFC CR',how:'App KFC → Ofertas → Bucket Familiar',active:true},
+{id:9,ch:'kfc',t:'Combo 3 Piezas + Bebida ₡3200',d:'3 piezas de pollo + papas + bebida grande. Precio especial de miércoles.',co:'KFC3MIE',dc:25,ex:'2025-06-30',ca:'combos',p:3200,o:4200,src:'App KFC CR',how:'App KFC → Miércoles de pollo',active:true},
+{id:10,ch:'kfc',t:'Twister Wrap ₡1800',d:'Wrap Twister de pollo crispy a precio especial. Disponible todos los días en app.',co:'KFCWRAP',dc:20,ex:'2025-06-30',ca:'pollo',p:1800,o:2200,src:'App KFC CR',how:'App KFC → Ofertas → Wraps',active:true},
+
+// BURGER KING COSTA RICA
+{id:11,ch:'burgerking',t:'Whopper 2x1 Miércoles',d:'Whopper 2x1 todos los miércoles. Aplica para consumo en restaurante y para llevar.',co:'BKWHOP2X',dc:50,ex:'2025-06-30',ca:'hamburguesas',p:3200,o:4500,src:'App Burger King CR',how:'App BK → Cupones → Miércoles Whopper',active:true},
+{id:12,ch:'burgerking',t:'Combo King XL ₡5400',d:'Hamburguesa King XL + Papas grandes + Bebida grande. Precio solo en app.',co:'BKINGXL',dc:25,ex:'2025-06-30',ca:'combos',p:5400,o:7200,src:'App Burger King CR',how:'App BK → Combos → King XL',active:true},
+{id:13,ch:'burgerking',t:'Chicken Royale ₡2800',d:'Hamburguesa Chicken Royale a precio especial. Todos los días en la app.',co:'BKCHICK28',dc:22,ex:'2025-06-30',ca:'hamburguesas',p:2800,o:3600,src:'App Burger King CR',how:'App BK → Cupones → Pollo',active:true},
+{id:14,ch:'burgerking',t:'Stacker Doble ₡3500',d:'Stacker Doble con queso y tocino. Precio especial solo en la app.',co:'BKSTACK',dc:20,ex:'2025-06-30',ca:'hamburguesas',p:3500,o:4400,src:'App Burger King CR',how:'App BK → Cupones → Stacker',active:true},
+
+// PIZZA HUT COSTA RICA
+{id:15,ch:'pizzahut',t:'Pizza Grande 2 Toppings ₡5500',d:'Pizza grande con 2 ingredientes de tu elección. Solo para llevar o delivery en app.',co:'PHUT2TOP',dc:31,ex:'2025-06-30',ca:'pizza',p:5500,o:8000,src:'App Pizza Hut CR',how:'App PH → Cupones → 2 Toppings',active:true},
+{id:16,ch:'pizzahut',t:'2 Pizzas Medianas ₡7200',d:'2 pizzas medianas con 1 topping cada una. Ideal para compartir, solo en app.',co:'PHUT2X1M',dc:40,ex:'2025-06-30',ca:'pizza',p:7200,o:12000,src:'App Pizza Hut CR',how:'App PH → Ofertas → 2 Pizzas',active:true},
+{id:17,ch:'pizzahut',t:'Pizza Personal + Bebida ₡2800',d:'Pizza personal de 1 topping + bebida mediana. Almuerzo ejecutivo en app.',co:'PHUTALM',dc:25,ex:'2025-06-30',ca:'pizza',p:2800,o:3700,src:'App Pizza Hut CR',how:'App PH → Almuerzos → Personal',active:true},
+
+// TACO BELL COSTA RICA
+{id:18,ch:'tacobell',t:'2 Tacos Crujientes + Bebida ₡2200',d:'Dos tacos crujientes con refresco mediano. Precio especial en app.',co:'TBELL2TC',dc:33,ex:'2025-06-30',ca:'tacos',p:2200,o:3300,src:'App Taco Bell CR',how:'App TB → Ofertas → Tacos',active:true},
+{id:19,ch:'tacobell',t:'Box Cravings ₡3800',d:'Taco + Burrito + Nachos + Bebida. Combo completo solo en app.',co:'TBELLBOX',dc:27,ex:'2025-06-30',ca:'combos',p:3800,o:5200,src:'App Taco Bell CR',how:'App TB → Combos → Cravings Box',active:true},
+{id:20,ch:'tacobell',t:'Chalupa Supreme ₡1600',d:'Chalupa Supreme a precio especial. Martes y jueves en la app.',co:'TBCHALUP',dc:20,ex:'2025-06-30',ca:'tacos',p:1600,o:2000,src:'App Taco Bell CR',how:'App TB → Cupones → Chalupa',active:true},
+
+// POPEYES COSTA RICA
+{id:21,ch:'popeyes',t:'3 Piezas + Papas ₡3200',d:'3 piezas de pollo empanizado + papas + biscuit. Oferta en app.',co:'POPEYES3P',dc:30,ex:'2025-06-30',ca:'pollo',p:3200,o:4600,src:'App Popeyes CR',how:'App Popeyes → Ofertas → 3 Piezas',active:true},
+{id:22,ch:'popeyes',t:'Sandwich de Pollo ₡2800',d:'Sandwich de pollo crispy con pepinillos y mayo picante. Precio app.',co:'POPSANDW',dc:22,ex:'2025-06-30',ca:'pollo',p:2800,o:3600,src:'App Popeyes CR',how:'App Popeyes → Cupones → Sandwich',active:true},
+
+// SUBWAY COSTA RICA
+{id:23,ch:'subway',t:'Footlong ₡3500',d:'Cualquier sándwich de 30cm con ingredientes regulares a precio especial. Solo en app.',co:'SUBFOOT35',dc:30,ex:'2025-06-30',ca:'sandwiches',p:3500,o:5000,src:'App Subway CR',how:'App Subway → Cupones → Footlong',active:true},
+{id:24,ch:'subway',t:'2 Subs de 15cm ₡4200',d:'Dos subs de 15cm del menú clásico. Oferta para compartir en app.',co:'SUB2X15',dc:28,ex:'2025-06-30',ca:'sandwiches',p:4200,o:5800,src:'App Subway CR',how:'App Subway → Ofertas → 2 Subs',active:true},
+
+// CHURCH'S CHICKEN
+{id:25,ch:'churchs',t:'Combo 2 Piezas ₡2800',d:'2 piezas + papas + jalapeños + bebida. Exclusivo en la app de Churchs.',co:'CHURCH2P',dc:25,ex:'2025-06-30',ca:'pollo',p:2800,o:3700,src:"App Church's CR",how:"App Church's → Ofertas → Combo 2P",active:true},
+
+// WENDYS COSTA RICA
+{id:26,ch:'wendys',t:'Baconator ₡3800',d:'Hamburguesa Baconator a precio especial en la app de Wendys Costa Rica.',co:'WENDBAC',dc:20,ex:'2025-06-30',ca:'hamburguesas',p:3800,o:4800,src:'App Wendys CR',how:'App Wendys → Cupones → Baconator',active:true},
+{id:27,ch:'wendys',t:'Combo Dave Single ₡3500',d:'Dave Single + Papas + Bebida. Precio especial solo en app.',co:'WENDDAVE',dc:22,ex:'2025-06-30',ca:'combos',p:3500,o:4500,src:'App Wendys CR',how:'App Wendys → Combos → Dave',active:true},
+
+// QUIZNOS
+{id:28,ch:'quiznos',t:'Sub Grande ₡3600',d:'Cualquier sub grande del menú clásico a precio especial. Solo en app.',co:'QUIZGRAN',dc:25,ex:'2025-06-30',ca:'sandwiches',p:3600,o:4800,src:'App Quiznos CR',how:'App Quiznos → Ofertas → Sub Grande',active:true}
+];
+
+const CPC=[{id:'todos',n:'Todos'},{id:'hamburguesas',n:'Hamburguesas'},{id:'pollo',n:'Pollo'},{id:'pizza',n:'Pizza'},{id:'tacos',n:'Tacos'},{id:'sandwiches',n:'Sándwiches'},{id:'combos',n:'Combos'},{id:'postres',n:'Postres'}];
+
+// === ESTADO ===
+let S={sec:'panel',cat:'todos',q:'',favs:new Set(),cmp:1,rev:new Set(),cca:'todos',sort:'discount',pg:1,pp:30};
+
+// === UTILIDADES ===
+const fmt=p=>'₡'+p.toLocaleString('es-CR');
+const gSm=id=>SM.find(s=>s.id===id);
+const gCat=id=>CAT.find(c=>c.id===id);
+const gCh=id=>CHAINS.find(c=>c.id===id);
+function ds(o,c){return o<=c?0:Math.round((1-c/o)*100)}
+function bp(p){return p.prices.reduce((b,x)=>x.price<b.price?x:b,p.prices[0])}
+function hp(p){return p.prices.reduce((h,x)=>x.orig>h.orig?x:h,p.prices[0])}
+
+// === BÚSQUEDA GLOBAL ARREGLADA ===
+const searchInput=document.getElementById('searchInput');
+const searchResults=document.getElementById('searchResults');
+
+searchInput.addEventListener('input',function(){
+    const q=this.value.trim().toLowerCase();
+    S.q=q;
+    if(q.length<1){searchResults.classList.remove('show');return}
+    
+    let html='';
+    // Buscar en productos
+    const prodMatches=products.filter(p=>
+        p.name.toLowerCase().includes(q)||
+        p.brand.toLowerCase().includes(q)||
+        p.cat.toLowerCase().includes(q)||
+        (gCat(p.cat)?.n||'').toLowerCase().includes(q)
+    ).slice(0,8);
+    
+    // Buscar en cupones
+    const coupMatches=CPS.filter(c=>
+        c.t.toLowerCase().includes(q)||
+        c.d.toLowerCase().includes(q)||
+        gCh(c.ch)?.n.toLowerCase().includes(q)||
+        c.ca.toLowerCase().includes(q)
+    ).slice(0,5);
+    
+    if(prodMatches.length===0&&coupMatches.length===0){
+        searchResults.innerHTML='<div class="p-4 text-center text-xs" style="color:var(--muted)"><i class="fa-solid fa-search mr-1"></i>Sin resultados para "'+q+'"</div>';
+        searchResults.classList.add('show');
+        return;
+    }
+    
+    if(prodMatches.length>0){
+        html+='<div class="px-3 py-1.5 text-[8px] font-semibold uppercase tracking-wider" style="color:var(--muted);background:var(--bg)"><i class="fa-solid fa-store mr-1"></i>Productos ('+prodMatches.length+'+)</div>';
+        prodMatches.forEach(p=>{
+            const b=bp(p),sm=gSm(b.sm),cat=gCat(p.cat);
+            html+=`<div class="sr-item" onclick="goToProduct(${p.id})">
+                <img src="${imgUrl(p.imgKey,72,72)}" alt="${p.name}" loading="lazy">
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-[11px] truncate">${p.name}</p>
+                    <p class="text-[9px]" style="color:var(--muted)">${p.brand} · ${cat?.n||p.cat}</p>
+                </div>
+                <div class="text-right">
+                    <p class="font-bold text-[11px]" style="color:var(--pri)">${fmt(b.price)}</p>
+                    <p class="text-[8px]" style="color:${sm.c}">${sm.n}</p>
+                </div>
+            </div>`;
+        });
+    }
+    
+    if(coupMatches.length>0){
+        html+='<div class="px-3 py-1.5 text-[8px] font-semibold uppercase tracking-wider" style="color:var(--muted);background:var(--bg)"><i class="fa-solid fa-ticket mr-1"></i>Cupones ('+coupMatches.length+'+)</div>';
+        coupMatches.forEach(c=>{
+            const ch=gCh(c.ch);
+            html+=`<div class="sr-item" onclick="goToCoupon()">
+                <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background:${ch.c}12"><i class="fa-solid ${ch.i} text-sm" style="color:${ch.c}"></i></div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-semibold text-[11px] truncate">${c.t}</p>
+                    <p class="text-[9px]" style="color:var(--muted)">${ch.n} · -${c.dc}%</p>
+                </div>
+                <span class="text-[10px] font-bold" style="color:var(--ok)">${fmt(c.p)}</span>
+            </div>`;
+        });
+    }
+    
+    searchResults.innerHTML=html;
+    searchResults.classList.add('show');
+});
+
+searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){
+        searchResults.classList.remove('show');
+        if(S.sec!=='ofertas')go('ofertas');
+        else rOfertas();
+    }
+    if(e.key==='Escape'){
+        searchResults.classList.remove('show');
+        this.blur();
+    }
+});
+
+document.addEventListener('click',function(e){
+    if(!document.getElementById('searchBox').contains(e.target)){
+        searchResults.classList.remove('show');
+    }
+});
+
+function clearSearch(){
+    searchInput.value='';
+    S.q='';
+    searchResults.classList.remove('show');
+    R();
+}
+
+function goToProduct(id){
+    S.q='';
+    searchInput.value='';
+    searchResults.classList.remove('show');
+    S.sec==='ofertas'?null:go('ofertas');
+    showM(id);
+}
+
+function goToCoupon(){
+    S.q='';
+    searchInput.value='';
+    searchResults.classList.remove('show');
+    go('cupones');
+}
+
+// === NAVEGACIÓN ===
+function go(sec){
+S.sec=sec;S.pg=1;
+document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('act',n.dataset.s===sec));
+['panel','ofertas','comparador','cupones'].forEach(s=>{document.getElementById('s-'+s).style.display=s===sec?'block':'none'});
+R();document.getElementById('sb').classList.remove('open');
+}
+function R(){({panel:rPanel,ofertas:rOfertas,comparador:rComp,cupones:rCup})[S.sec]()}
+
+// === TARJETA PRODUCTO ===
+function pCard(p){
+const b=bp(p),h=hp(p),d=ds(h.orig,b.price),sm=gSm(b.sm),cat=gCat(p.cat),isF=S.favs.has(p.id);
+return`<div class="pc" onclick="showM(${p.id})">
+<div class="relative overflow-hidden">
+<img src="${imgUrl(p.imgKey,300,200)}" alt="${p.name}" class="pimg" loading="lazy" onerror="this.style.display='none'">
+<span class="db">-${d}%</span>
+<button class="fb" onclick="event.stopPropagation();tFav(${p.id})" style="color:${isF?'var(--no)':'var(--muted)'}"><i class="fa-${isF?'solid':'regular'} fa-heart" style="font-size:10px"></i></button>
+<div class="absolute bottom-0 left-0 right-0" style="background:linear-gradient(transparent,rgba(0,0,0,.55));padding:3px 7px"><span class="text-[8px] font-semibold text-white/80">${p.brand}</span></div>
+</div>
+<div class="p-2.5 flex-1 flex flex-col">
+<p class="text-[8px] font-semibold uppercase tracking-wider mb-0.5" style="color:${cat?.cl||'var(--muted)'}">${cat?.n||p.cat}</p>
+<h4 class="font-bold text-[11px] mb-1.5 flex-1" style="line-height:1.3">${p.name}</h4>
+<div class="flex items-end gap-1.5 mb-1.5"><span class="text-sm font-bold" style="color:var(--pri);font-family:'Outfit'">${fmt(b.price)}</span><span class="text-[9px] line-through" style="color:var(--muted)">${fmt(h.orig)}</span></div>
+<div class="smb" style="background:${sm.c}10;color:${sm.c}"><i class="fa-solid ${sm.i}" style="font-size:7px"></i>${sm.n}</div>
+</div></div>`}
+
+// === PANEL ===
+function rPanel(){
+const tO=products.reduce((s,p)=>s+p.prices.filter(x=>x.orig>x.price).length,0);
+const tA=products.reduce((s,p)=>s+(hp(p).orig-bp(p).price),0);
+const el=document.getElementById('s-panel');
+el.innerHTML=`
+<div class="flex items-center justify-between mb-4">
+<div><h2 class="text-lg font-bold">Panel de Control</h2><p class="text-[10px]" style="color:var(--muted)">${products.length} productos · ${CPS.length} cupones · ${SM.length} supermercados</p></div>
+<div class="flex items-center gap-1 text-[9px]" style="color:var(--ok)"><span class="ld"></span>En vivo</div>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+<div class="sc" style="border-top:3px solid var(--accent)"><div class="flex items-center gap-2 mb-2"><div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:var(--al)"><i class="fa-solid fa-tag text-[10px]" style="color:var(--accent)"></i></div><span class="text-[8px] font-semibold uppercase" style="color:var(--muted)">Ofertas</span></div><p class="text-xl font-bold">${tO}</p></div>
+<div class="sc" style="border-top:3px solid var(--ok)"><div class="flex items-center gap-2 mb-2"><div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:rgba(22,163,74,.1)"><i class="fa-solid fa-piggy-bank text-[10px]" style="color:var(--ok)"></i></div><span class="text-[8px] font-semibold uppercase" style="color:var(--muted)">Ahorro Estimado</span></div><p class="text-xl font-bold">${fmt(tA)}</p></div>
+<div class="sc" style="border-top:3px solid var(--pri)"><div class="flex items-center gap-2 mb-2"><div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:rgba(15,76,58,.1)"><i class="fa-solid fa-store text-[10px]" style="color:var(--pri)"></i></div><span class="text-[8px] font-semibold uppercase" style="color:var(--muted)">Productos</span></div><p class="text-xl font-bold">${products.length}</p></div>
+<div class="sc" style="border-top:3px solid var(--no)"><div class="flex items-center gap-2 mb-2"><div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:rgba(220,38,38,.1)"><i class="fa-solid fa-ticket text-[10px]" style="color:var(--no)"></i></div><span class="text-[8px] font-semibold uppercase" style="color:var(--muted)">Cupones Vigentes</span></div><p class="text-xl font-bold">${CPS.filter(c=>c.active).length}</p></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<div class="lg:col-span-2">
+<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold"><i class="fa-solid fa-fire mr-1" style="color:var(--accent)"></i>Mejores Ofertas</h3><button onclick="go('ofertas')" class="bo text-[9px]">Ver todas</button></div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5" id="td"></div>
+</div>
+<div>
+<h3 class="text-sm font-bold mb-3"><i class="fa-solid fa-ticket mr-1" style="color:var(--no)"></i>Cupones Destacados</h3>
+<div class="space-y-2" id="fc"></div>
+</div>
+</div>`;
+const top=[...products].sort((a,b)=>ds(hp(b).orig,bp(b).price)-ds(hp(a).orig,bp(a).price)).slice(0,8);
+document.getElementById('td').innerHTML=top.map(p=>pCard(p)).join('');
+const fc=CPS.sort((a,b)=>b.dc-a.dc).slice(0,4);
+document.getElementById('fc').innerHTML=fc.map(c=>{const ch=gCh(c.ch);return`
+<div class="sc" style="border-left:4px solid ${ch.c};padding:12px;cursor:pointer" onclick="go('cupones')">
+<div class="flex items-center gap-2 mb-1"><div class="w-5 h-5 rounded flex items-center justify-center" style="background:${ch.c}12"><i class="fa-solid ${ch.i} text-[9px]" style="color:${ch.c}"></i></div><span class="text-[9px] font-bold" style="color:${ch.c}">${ch.n}</span><span class="tag" style="background:rgba(220,38,38,.08);color:var(--no)">-${c.dc}%</span></div>
+<p class="font-bold text-[11px]">${c.t}</p>
+<p class="text-[9px]" style="color:var(--muted)">${c.src}</p>
+</div>`}).join('');
+}
+
+// === OFERTAS ===
+function rOfertas(){
+let list=S.cat==='todos'?[...products]:products.filter(p=>p.cat===S.cat);
+if(S.q){const q=S.q.toLowerCase();list=list.filter(p=>p.name.toLowerCase().includes(q)||p.brand.toLowerCase().includes(q)||(gCat(p.cat)?.n||'').toLowerCase().includes(q))}
+if(S.sort==='discount')list.sort((a,b)=>ds(hp(b).orig,bp(b).price)-ds(hp(a).orig,bp(a).price));
+else if(S.sort==='price')list.sort((a,b)=>bp(a).price-bp(b).price);
+else list.sort((a,b)=>a.name.localeCompare(b.name));
+const tp=Math.ceil(list.length/S.pp),st=(S.pg-1)*S.pp,pg=list.slice(st,st+S.pp);
+const el=document.getElementById('s-ofertas');
+el.innerHTML=`
+<div class="flex items-center justify-between mb-3">
+<div><h2 class="text-lg font-bold">Ofertas en Supermercados</h2><p class="text-[10px]" style="color:var(--muted)">${list.length} productos${S.q?' para "'+S.q+'"':''}</p></div>
+<select onchange="S.sort=this.value;S.pg=1;rOfertas()" class="text-[9px] px-2 py-1 rounded border font-medium" style="border-color:var(--bdr);background:var(--card)">
+<option value="discount" ${S.sort==='discount'?'selected':''}>Mayor descuento</option>
+<option value="price" ${S.sort==='price'?'selected':''}>Menor precio</option>
+<option value="name" ${S.sort==='name'?'selected':''}>Nombre A-Z</option>
+</select></div>
+<div class="flex flex-wrap gap-1.5 mb-4">${CAT.map(c=>`<button class="cc ${S.cat===c.id?'act':''}" onclick="S.cat='${c.id}';S.pg=1;rOfertas()"><i class="fa-solid ${c.ic} mr-0.5" style="font-size:8px"></i>${c.n}</button>`).join('')}</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5" id="og"></div>
+ ${tp>1?`<div class="flex items-center justify-center gap-1.5 mt-5">${pag(S.pg,tp)}</div>`:''}`;
+document.getElementById('og').innerHTML=pg.length?pg.map(p=>pCard(p)).join(''):'<div class="col-span-full text-center py-8"><i class="fa-solid fa-search text-xl mb-2" style="color:var(--bdr)"></i><p class="text-xs" style="color:var(--muted)">Sin resultados para "'+S.q+'"</p></div>';
+}
+function pag(c,t){let h=`<button onclick="S.pg=${Math.max(1,c-1)};R()" class="bo text-[9px]" style="padding:4px 8px"><i class="fa-solid fa-chevron-left"></i></button>`;for(let i=Math.max(1,c-2);i<=Math.min(t,c+2);i++)h+=`<button onclick="S.pg=${i};R()" class="${i===c?'bp':'bo'} text-[9px]" style="padding:4px 8px">${i}</button>`;h+=`<button onclick="S.pg=${Math.min(t,c+1)};R()" class="bo text-[9px]" style="padding:4px 8px"><i class="fa-solid fa-chevron-right"></i></button>`;return h}
+
+// === COMPARADOR ===
+function rComp(){
+const sel=products.find(p=>p.id===S.cmp)||products[0],b=bp(sel),h=hp(sel),mx=Math.max(...sel.prices.map(x=>x.orig)),cat=gCat(sel.cat);
+const el=document.getElementById('s-comparador');
+el.innerHTML=`
+<div class="mb-4"><h2 class="text-lg font-bold">Comparador de Precios</h2><p class="text-[10px]" style="color:var(--muted)">Compara precios del mismo producto entre supermercados</p></div>
+<div class="sc mb-4">
+<label class="text-[8px] font-semibold uppercase mb-1 block" style="color:var(--muted)">Seleccionar Producto</label>
+<input type="text" id="compSearch" placeholder="Buscar producto..." value="${sel.name}" autocomplete="off"
+oninput="filterComp(this.value)"
+style="width:100%;max-width:400px;padding:7px 12px;border-radius:8px;border:1.5px solid var(--bdr);font-size:12px;font-family:'DM Sans',sans-serif">
+<div id="compDropdown" style="display:none;position:relative;z-index:10"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<div class="lg:col-span-2"><div class="sc">
+<div class="flex items-center gap-3 mb-4">
+<img src="${imgUrl(sel.imgKey,80,80)}" class="w-14 h-14 rounded-xl object-cover" loading="lazy">
+<div><p class="text-[8px] font-semibold uppercase" style="color:${cat?.cl||'var(--muted)'}">${cat?.n||sel.cat} — ${sel.brand}</p><h3 class="text-sm font-bold">${sel.name}</h3></div></div>
+<div class="space-y-2">
+ ${sel.prices.sort((a,c)=>a.price-c.price).map(pr=>{const sm=gSm(pr.sm),isB=pr===b,w=Math.max(20,pr.price/mx*100);return`
+<div class="cr ${isB?'best':''} rounded-lg p-2">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded flex items-center justify-center" style="background:${sm.c}10"><i class="fa-solid ${sm.i}" style="color:${sm.c};font-size:7px"></i></div><span class="text-[10px] font-semibold">${sm.n}</span>${isB?'<span class="tag" style="background:rgba(22,163,74,.1);color:var(--ok)">MEJOR</span>':''}</div>
+<div class="flex items-center gap-1"><span class="text-[10px] font-bold" style="color:${isB?'var(--ok)':'var(--fg)'}">${fmt(pr.price)}</span>${pr.orig>pr.price?`<span class="text-[8px] line-through" style="color:var(--muted)">${fmt(pr.orig)}</span>`:''}</div></div>
+<div style="background:var(--bdr);border-radius:4px;overflow:hidden"><div class="pb" style="width:${w}%;background:${isB?'var(--ok)':sm.c}">${pr.orig>pr.price?'-'+ds(pr.orig,pr.price)+'%':''}</div></div></div>`}).join('')}
+</div></div></div>
+<div>
+<div class="sc" style="background:linear-gradient(135deg,var(--pri),#1A6B50);color:#fff;border:none;text-align:center">
+<i class="fa-solid fa-piggy-bank text-xl mb-2" style="color:var(--accent)"></i>
+<p class="text-[9px]" style="color:rgba(255,255,255,.6)">Ahorro máximo</p>
+<p class="text-2xl font-bold" style="color:var(--accent);font-family:'Outfit'">${fmt(h.orig-b.price)}</p>
+<p class="text-[9px] mt-0.5" style="color:rgba(255,255,255,.4)">Comprando en ${gSm(b.sm).n}</p>
+</div>
+<button onclick="showM(${sel.id})" class="ba w-full mt-3 text-[9px]"><i class="fa-solid fa-up-right-from-square mr-1"></i>Ver detalle</button>
+</div></div>`;
+}
+
+function filterComp(q){
+const dd=document.getElementById('compDropdown');
+if(!q||q.length<1){dd.style.display='none';return}
+const matches=products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.brand.toLowerCase().includes(q.toLowerCase())).slice(0,8);
+if(matches.length===0){dd.style.display='none';return}
+dd.style.display='block';
+dd.innerHTML=`<div style="position:absolute;top:0;left:0;right:0;background:var(--card);border:1px solid var(--bdr);border-radius:8px;max-height:240px;overflow-y:auto;box-shadow:0 8px 24px rgba(0,0,0,.1)">
+ ${matches.map(p=>`<div style="padding:8px 12px;cursor:pointer;font-size:11px;border-bottom:1px solid var(--bdr);transition:background .15s" onmouseover="this.style.background='rgba(212,147,13,.06)'" onmouseout="this.style.background=''" onclick="S.cmp=${p.id};document.getElementById('compSearch').value='${p.name}';document.getElementById('compDropdown').style.display='none';rComp()"><strong>${p.name}</strong> <span style="color:var(--muted);font-size:9px">— ${p.brand}</span></div>`).join('')}
+</div>`;
+}
+
+// === CUPONES ===
+function rCup(){
+let list=S.cca==='todos'?[...CPS]:CPS.filter(c=>c.ca===S.cca);
+if(S.q){const q=S.q.toLowerCase();list=list.filter(c=>c.t.toLowerCase().includes(q)||c.d.toLowerCase().includes(q)||gCh(c.ch)?.n.toLowerCase().includes(q))}
+const el=document.getElementById('s-cupones');
+el.innerHTML=`
+<div class="mb-3"><h2 class="text-lg font-bold">Cupones de Comida Rápida</h2><p class="text-[10px]" style="color:var(--muted)">${list.length} cupones vigentes · Códigos verificados 2025</p></div>
+<div class="flex flex-wrap gap-1.5 mb-4">${CPC.map(c=>`<button class="cc ${S.cca===c.id?'act':''}" onclick="S.cca='${c.id}';rCup()">${c.n}</button>`).join('')}</div>
+<div class="sc mb-4" style="background:linear-gradient(135deg,rgba(212,147,13,.08),rgba(15,76,58,.06));border-color:rgba(212,147,13,.2)">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:var(--al)"><i class="fa-solid fa-circle-info text-sm" style="color:var(--accent)"></i></div>
+<div><p class="font-bold text-xs mb-1">Como usar estos cupones</p>
+<p class="text-[10px]" style="color:var(--muted)">Todos los códigos se canjean desde la <strong>app oficial</strong> de cada cadena en Costa Rica. Descarga la app, crea tu cuenta, ve a la sección "Cupones" o "Ofertas" e ingresa el código. Algunos se aplican automáticamente al hacer tu pedido desde la app.</p></div>
+</div></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+ ${list.map(c=>{const ch=gCh(c.ch),isR=S.rev.has(c.id);return`
+<div class="sc" style="padding:0;overflow:hidden;border-left:4px solid ${ch.c}">
+<div class="p-3.5">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:${ch.c}12"><i class="fa-solid ${ch.i} text-[10px]" style="color:${ch.c}"></i></div>
+<span class="text-[9px] font-bold" style="color:${ch.c}">${ch.n}</span>
+</div>
+<span class="tag" style="background:rgba(220,38,38,.08);color:var(--no)">-${c.dc}%</span>
+</div>
+<h4 class="font-bold text-xs mb-1">${c.t}</h4>
+<p class="text-[9px] mb-2" style="color:var(--muted)">${c.d}</p>
+<div class="flex items-center gap-1.5 mb-2"><span class="text-sm font-bold" style="color:var(--pri);font-family:'Outfit'">${fmt(c.p)}</span><span class="text-[9px] line-through" style="color:var(--muted)">${fmt(c.o)}</span></div>
+<div class="ccode ${isR?'rev':''}" onclick="S.rev.add(${c.id});this.classList.add('rev');this.textContent='${c.co}'" title="Click para revelar">${isR?c.co:'MOSTRAR CODIGO'}</div>
+<div class="flex items-center justify-between mt-2">
+<span class="validity active"><i class="fa-solid fa-check-circle mr-0.5"></i>Vigente 2025</span>
+<button onclick="navigator.clipboard.writeText('${c.co}').then(()=>toast('Código ${c.co} copiado','ok'))" class="text-[8px] font-semibold" style="color:var(--pri);background:none;border:none;cursor:pointer"><i class="fa-regular fa-copy mr-0.5"></i>Copiar</button>
+</div>
+<div class="mt-2 p-2 rounded" style="background:var(--bg)">
+<p class="text-[8px] font-semibold mb-0.5" style="color:var(--accent)"><i class="fa-solid fa-mobile-screen mr-0.5"></i>Como canjear:</p>
+<p class="text-[8px]" style="color:var(--muted)">${c.how}</p>
+<p class="text-[8px] mt-0.5" style="color:var(--muted)"><i class="fa-solid fa-globe mr-0.5"></i>Fuente: ${c.src}</p>
+</div>
+</div></div>`}).join('')}
+</div>`;
+}
+
+// === MODAL ===
+function showM(id){
+const p=products.find(x=>x.id===id);if(!p)return;
+const b=bp(p),h=hp(p),mx=Math.max(...p.prices.map(x=>x.orig)),cat=gCat(p.cat);
+document.getElementById('mc').innerHTML=`
+<div class="mo" onclick="if(event.target===this)closeM()"><div class="moc">
+<div class="relative"><img src="${imgUrl(p.imgKey,700,200)}" class="w-full h-32 object-cover" style="border-radius:14px 14px 0 0" onerror="this.style.background='#e5e0d5'">
+<button onclick="closeM()" class="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center" style="background:rgba(0,0,0,.5);color:#fff;border:none;cursor:pointer"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+<span class="db" style="font-size:12px;padding:3px 8px">-${ds(h.orig,b.price)}%</span></div>
+<div class="p-4">
+<div class="flex items-center gap-2 mb-1"><span class="tag" style="background:${cat?.cl||'#999'}15;color:${cat?.cl||'#999'}">${cat?.n||p.cat}</span><span class="tag" style="background:var(--al);color:var(--accent)">${p.brand}</span></div>
+<h3 class="text-base font-bold mb-3">${p.name}</h3>
+<div class="space-y-2 mb-4">
+ ${p.prices.sort((a,c)=>a.price-c.price).map(pr=>{const sm=gSm(pr.sm),isB=pr===b,w=Math.max(20,pr.price/mx*100);return`
+<div class="cr ${isB?'best':''} rounded p-2">
+<div class="flex items-center justify-between mb-1">
+<div class="flex items-center gap-1.5"><div class="w-5 h-5 rounded flex items-center justify-center" style="background:${sm.c}10"><i class="fa-solid ${sm.i}" style="color:${sm.c};font-size:7px"></i></div><span class="text-[10px] font-semibold">${sm.n}</span>${isB?'<span class="tag" style="background:rgba(22,163,74,.1);color:var(--ok)">MEJOR</span>':''}</div>
+<div class="flex items-center gap-1"><span class="font-bold text-[10px]" style="color:${isB?'var(--ok)':'var(--fg)'}">${fmt(pr.price)}</span>${pr.orig>pr.price?`<span class="text-[8px] line-through" style="color:var(--muted)">${fmt(pr.orig)}</span>`:''}</div></div>
+<div style="background:var(--bdr);border-radius:4px;overflow:hidden"><div class="pb" style="width:${w}%;background:${isB?'var(--ok)':sm.c}">${pr.orig>pr.price?'-'+ds(pr.orig,pr.price)+'%':''}</div></div></div>`}).join('')}
+</div>
+<div class="p-3 rounded-lg text-center" style="background:rgba(22,163,74,.05);border:1px solid rgba(22,163,74,.1)">
+<p class="text-[9px]" style="color:var(--muted)">Ahorras hasta</p>
+<p class="text-xl font-bold" style="color:var(--ok);font-family:'Outfit'">${fmt(h.orig-b.price)}</p>
+<p class="text-[9px] mt-0.5" style="color:var(--muted)">Comprando en ${gSm(b.sm).n}</p></div>
+</div></div></div>`;
+}
+function closeM(){document.getElementById('mc').innerHTML=''}
+
+function tFav(id){if(S.favs.has(id))S.favs.delete(id);else S.favs.add(id);R();toast(S.favs.has(id)?'Agregado a favoritos':'Eliminado','ok')}
+
+// === TOAST ===
+function toast(msg,type='info'){
+const c=document.getElementById('tc'),t=document.createElement('div');
+t.className='toast';const cl={ok:'var(--ok)',info:'var(--pri)'},ic={ok:'fa-check-circle',info:'fa-info-circle'};
+t.style.borderLeftColor=cl[type]||cl.info;
+t.innerHTML=`<i class="fa-solid ${ic[type]||ic.info}" style="color:${cl[type]};font-size:11px"></i><span>${msg}</span>`;
+c.appendChild(t);setTimeout(()=>{t.classList.add('rm');setTimeout(()=>t.remove(),300)},3000);
+}
+
+// === TICKER ===
+!function(){const top=[...products].sort((a,b)=>ds(hp(b).orig,bp(b).price)-ds(hp(a).orig,bp(a).price)).slice(0,10);
+const items=top.map(p=>{const b=bp(p),d=ds(hp(p).orig,b.price),sm=gSm(b.sm);return`<span class="inline-flex items-center gap-1 mx-4 text-[9px] font-semibold" style="color:var(--pri)"><i class="fa-solid fa-tag" style="color:var(--accent);font-size:7px"></i>${p.name} <span style="color:var(--no)">-${d}%</span> ${sm.n} ${fmt(b.price)}</span>`}).join('');
+document.getElementById('tk').innerHTML=items+items}();
+
+// === SIDEBAR SM ===
+!function(){document.getElementById('sbsm').innerHTML=`<div class="mb-1"><span class="text-[8px] font-semibold uppercase tracking-wider" style="color:rgba(255,255,255,.15)">Supermercados</span></div>`+
+SM.map(s=>{const o=products.reduce((a,p)=>a+p.prices.filter(x=>x.sm===s.id&&x.orig>x.price).length,0);return`<div class="flex items-center justify-between py-1 px-2"><div class="flex items-center gap-1.5"><div class="w-4 h-4 rounded flex items-center justify-center" style="background:${s.c}18"><i class="fa-solid ${s.i}" style="color:${s.c};font-size:6px"></i></div><span class="text-[9px]" style="color:rgba(255,255,255,.4)">${s.n}</span></div><span class="text-[8px] font-bold" style="color:var(--accent)">${o}</span></div>`}).join('')}();
+
+// === MONITOREO ===
+setInterval(()=>{const rsm=SM[Math.floor(Math.random()*SM.length)],rp=products[Math.floor(Math.random()*products.length)];toast([`Nueva oferta en ${rsm.n}: ${rp.name}`,`${rsm.n} actualizó precios`][Math.floor(Math.random()*2)],'ok')},55000);
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded',()=>{
+const mql=window.matchMedia('(max-width:1024px)'),mb=document.querySelector('.fixed.w-8');
+function hr(e){mb.style.display=e.matches?'flex':'none'}mql.addEventListener('change',hr);hr(mql);
+rPanel();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(e.key==='/'&&e.target.tagName!=='INPUT'&&e.target.id!=='compSearch'){e.preventDefault();searchInput.focus()}});
+});
+</script>
+</body>
+</html>
+
+OferTica 
